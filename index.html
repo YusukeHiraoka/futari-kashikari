@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff3c9">
+<meta name="description" content="ふたりのお財布">
+<title>ふたりのお財布 🍮</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E%F0%9F%8D%AE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --cream:#fff5d1;--custard:#fde58a;--custard-deep:#f7c948;--caramel:#b8662c;--caramel-dark:#8a4b25;
+ --ink:#5b3328;--brown:#6b4334;--muted:#a47a5e;--line:#f1dfa8;--card:#fffdf4;
+ --shadow:0 4px 0 #ecd283;--green:#6f9a5b;--red:#d0634f;--blue:#5f86bd;
+ --purin-empty:none;
+}
+*{box-sizing:border-box}
+html{background:var(--cream)}
+body{margin:0;color:var(--ink);min-height:100vh;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V9c-6 0-7 15-15 15S97 9 90 9s-6 10-13 10S70 9 62 9s-8 17-16 17S38 9 30 9s-7 11-14 11S9 9 0 9Z' fill='%238a4b25'/%3E%3C/svg%3E") top left/240px 30px repeat-x,
+  radial-gradient(circle,#f5dc90 2.2px,transparent 2.6px) 0 0/26px 26px,
+  radial-gradient(circle,#f5dc90 2.2px,transparent 2.6px) 13px 13px/26px 26px,
+  var(--cream);
+ font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","M PLUS Rounded 1c","Hiragino Kaku Gothic ProN",sans-serif;font-weight:500}
+button,input,select{font:inherit}button{cursor:pointer}
+img[data-purin]{pointer-events:none;user-select:none;-webkit-user-drag:none}
+.app{max-width:780px;margin:auto;padding:34px 15px 110px}
+.app{padding-top:calc(34px + env(safe-area-inset-top))}
+
+/* ヘッダー */
+.top{display:flex;align-items:flex-end;gap:8px;margin:0 2px 6px;position:relative;min-height:128px}
+.brand{flex:1;min-width:0;padding-bottom:12px;z-index:1}
+.brand-mark{display:inline-block;font-size:13px;font-weight:700;color:var(--caramel-dark);background:var(--custard);border:2px solid var(--brown);border-radius:99px;padding:2px 11px;margin-bottom:8px}
+h1{font-size:clamp(26px,7vw,36px);letter-spacing:.04em;margin:0;color:var(--ink);font-weight:900;line-height:1.15}
+.tagline{font-size:12.5px;color:var(--muted);margin-top:6px;font-weight:700}
+.top-actions{position:absolute;top:0;right:0;z-index:3}
+.icon-btn{border:2px solid var(--brown);background:var(--card);border-radius:50%;width:38px;height:38px;color:var(--brown);box-shadow:0 3px 0 #e6c66f;font-size:17px;display:grid;place-items:center}
+.hero-purin{flex-shrink:0;width:clamp(120px,36vw,170px);height:clamp(120px,36vw,170px);display:flex;align-items:flex-end;justify-content:center;margin-right:30px;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero-purin img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 0 rgba(184,102,44,.12))}
+.hero-purin img.scene,.footer-purin img.scene{border-radius:28px;border:3px solid var(--brown);filter:none}
+
+.month-row{display:flex;align-items:center;justify-content:space-between;margin:0 4px 56px;font-size:14px;color:var(--caramel-dark);font-weight:700}
+.month-switch{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--brown);border-radius:99px;padding:3px 5px}
+.month-switch strong{font-weight:900;color:var(--ink)}
+.month-switch button{border:0;background:var(--custard);color:var(--brown);width:28px;height:28px;border-radius:50%;font-size:20px;line-height:1;font-weight:900}
+
+/* カード */
+.card{background:var(--card);border:2.5px solid var(--brown);border-radius:26px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px;position:relative}
+.card.has-peek{margin-top:58px}
+.peek{position:absolute;top:-68px;right:16px;height:76px;width:auto;max-width:112px;object-fit:contain;object-position:bottom;z-index:2}
+.peek.left{right:auto;left:18px}
+.total-card{padding:21px 22px 20px;background:linear-gradient(180deg,#fff8dc 0,var(--card) 60%)}
+.card-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.eyebrow{font-size:15px;font-weight:900;color:var(--caramel-dark)}
+.month-caption{font-size:12px;color:var(--muted);margin-top:4px;font-weight:700}
+.calendar{font-size:22px}
+.total{font-size:clamp(42px,11vw,58px);line-height:1.15;letter-spacing:-.03em;font-weight:900;color:var(--ink);margin:16px 0 13px}
+.progress{height:16px;background:#fff0c2;border:2px solid var(--brown);border-radius:99px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--custard-deep) 0 8px,#fbd667 8px 16px);border-right:2px solid var(--caramel);border-radius:99px;transition:width .25s}
+.budget-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--caramel-dark);margin-top:10px;font-weight:700}
+
+.pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:58px}
+.person-card{padding:17px 14px 15px;min-width:0;margin-bottom:18px}
+.person-card:nth-child(2){background:#fffaf0}
+.person-top{display:flex;align-items:center;gap:8px}
+.animal{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--custard);border:2px solid var(--brown);font-size:26px;flex-shrink:0}
+.person-name{font-weight:900;font-size:14px;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;line-height:1.2}
+.person-caption{font-size:11px;color:var(--muted);margin-top:4px;white-space:nowrap;font-weight:700}
+.paw{display:none}
+.person-total{font-size:clamp(20px,5.5vw,30px);font-weight:900;color:var(--ink);margin-top:13px;letter-spacing:-.02em;white-space:nowrap}
+.person-card .peek{height:64px;top:-58px;right:10px}
+
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.section-title h2{font-size:18px;margin:0;color:var(--ink);font-weight:900}
+.text-btn{border:2px solid var(--brown);background:var(--custard);color:var(--brown);font-size:12px;font-weight:900;padding:4px 11px;border-radius:99px}
+.entries{display:flex;flex-direction:column}
+.entry{display:flex;align-items:center;gap:11px;padding:13px 0;border-top:2px dashed var(--line)}
+.entry:first-child{border-top:0;padding-top:2px}
+.entry-avatar{width:43px;height:43px;border-radius:50%;background:var(--custard);border:2px solid var(--brown);display:grid;place-items:center;font-size:23px;flex-shrink:0}
+.entry-main{min-width:0;flex:1}
+.entry-title{font-size:13.5px;font-weight:900;color:var(--ink);overflow-wrap:anywhere}
+.entry-meta{font-size:11px;color:var(--muted);margin-top:4px;font-weight:700}
+.entry-amount{font-size:15.5px;font-weight:900;color:var(--ink);white-space:nowrap;text-align:right}
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:99px;margin-left:5px;font-weight:900;vertical-align:1px}
+.badge-unsettled{background:#ffe1c4;color:#b5532a;border:1.5px solid #e9a77a}
+.badge-settled{background:#e6f1d8;color:#4f7d3c;border:1.5px solid #a9c98f}
+.entry-controls{display:flex;gap:4px;margin-top:5px;justify-content:flex-end}
+.tiny{border:1.5px solid #d8b57a;border-radius:99px;background:#fff6da;color:var(--caramel-dark);font-size:10px;padding:3px 8px;font-weight:700}
+.empty{text-align:center;padding:12px 8px 22px;color:var(--muted);font-size:13px;line-height:1.8;font-weight:700}
+.empty::before{content:"";display:block;width:110px;height:100px;margin:0 auto 6px;background:var(--purin-empty) center bottom/contain no-repeat}
+
+/* カレンダー */
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;font-weight:900;color:var(--caramel-dark);margin-bottom:8px}
+.cal-weekdays span:first-child{color:var(--red)}
+.cal-weekdays span:last-child{color:var(--blue)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-day{background:#fffaf0;border:1.5px solid #efd99b;border-radius:13px;padding:6px 2px;min-height:54px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:all .15s}
+.cal-day:active,.cal-day.active{border:2px solid var(--brown);background:var(--custard)}
+.cal-day.empty-day{background:transparent;border:0;cursor:default}
+.cal-day-num{font-size:11px;font-weight:900;color:var(--brown);padding-left:4px}
+.cal-day.sun .cal-day-num{color:var(--red)}
+.cal-day.sat .cal-day-num{color:var(--blue)}
+.cal-day-sum{font-size:10px;font-weight:900;color:#fff;background:var(--caramel);border-radius:7px;padding:2px 3px;text-align:center;word-break:break-all;line-height:1.1}
+
+/* フォーム */
+.form-card{scroll-margin-top:70px}
+.field{margin:0 0 12px}
+label{display:block;font-size:12px;font-weight:900;color:var(--caramel-dark);margin-bottom:6px}
+input,select{width:100%;border:2px solid #e8cf8c;background:#fffdf6;border-radius:14px;padding:12px;color:var(--ink);outline:none;font-weight:700}
+input:focus,select:focus{border-color:var(--brown);box-shadow:0 0 0 3px #fde58a}
+.slider-container{margin-top:8px;background:#fff6da;border:2px solid #e8cf8c;border-radius:14px;padding:10px 12px}
+.slider-header{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;color:var(--caramel-dark);margin-bottom:6px}
+.slider-input{accent-color:var(--caramel);margin:4px 0;width:100%;cursor:pointer;padding:0;border:0}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two-col>*{min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;min-height:48px;line-height:1.2}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+.primary{border:2.5px solid var(--brown);border-radius:18px;background:var(--custard-deep);color:var(--ink);font-weight:900;font-size:16px;padding:13px 16px;width:100%;box-shadow:0 5px 0 var(--brown);transition:transform .08s,box-shadow .08s}
+.primary:active{transform:translateY(4px);box-shadow:0 1px 0 var(--brown)}
+.primary:disabled{opacity:.6}
+.secondary{border:2px solid #d8b57a;border-radius:14px;background:#fff6da;color:var(--caramel-dark);font-weight:900;padding:10px 13px}
+.status{font-size:12px;color:var(--caramel-dark);line-height:1.6;margin-top:11px;overflow-wrap:anywhere;font-weight:700}.error{color:var(--red)}
+.notice{font-size:11px;color:var(--muted);line-height:1.7;margin:12px 2px 0;font-weight:700}
+
+.footer{text-align:center;color:var(--caramel-dark);font-size:12.5px;font-weight:900;padding:8px 0 15px}
+.footer-purin{height:130px;display:flex;justify-content:center;align-items:flex-end;margin-bottom:6px}
+.footer-purin img{max-height:100%;max-width:70%;object-fit:contain}
+
+/* 下のナビ */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:#fffaebf2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:2.5px solid var(--brown);padding:6px max(12px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center}
+.nav-item{border:0;background:transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;min-width:48px;font-weight:900}
+.nav-icon{font-size:21px;line-height:1.2}
+.nav-item.active{color:var(--caramel-dark)}
+.add-nav{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--brown);background:var(--custard-deep);color:var(--brown);font-size:24px;box-shadow:0 4px 0 var(--brown);display:grid;place-items:center;margin-top:-18px}
+.hidden{display:none!important}
+@media(min-width:620px){.app{padding-left:22px;padding-right:22px}.pair-grid{gap:15px}.card{padding:22px}.total-card{padding:23px 25px}}
+@media(max-width:390px){.app{padding:32px 10px 104px}.hero-purin{margin-right:26px}h1{font-size:25px}.card{padding:15px;border-radius:22px}.total-card{padding:18px}.person-card{padding:12px 9px}.animal{width:36px;height:36px;font-size:20px}.person-name{font-size:12.5px}.person-caption{font-size:10px}.person-total{font-size:20px}.entry{gap:8px}.entry-avatar{width:38px;height:38px;font-size:20px}.entry-amount{font-size:13.5px}.two-col{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.primary{transition:none}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark">🍮 ぷりんのおさいふ</div>
+      <h1>ふたりのお財布</h1>
+      <div class="tagline">一緒だから、もっと楽しく。</div>
+    </div>
+    <div class="hero-purin" id="heroPurin" title="タップでプリンが入れかわるよ"><img data-purin="big" alt=""></div>
+    <div class="top-actions"><button class="icon-btn" id="settingsJump" aria-label="設定">⚙</button></div>
+  </header>
+
+  <div class="month-row">
+    <div class="month-switch"><button id="prevMonth" aria-label="前の月">‹</button><strong id="monthLabel">2026年10月</strong><button id="nextMonth" aria-label="次の月">›</button></div>
+    <span>🍮 ふたりの家計</span>
+  </div>
+
+  <!-- 通常ビュー (ホーム) -->
+  <div id="homeView">
+    <section class="card total-card">
+      <img class="peek" data-purin alt="">
+      <div class="card-heading"><div><div class="eyebrow">🍮 今月の合計支出</div><div class="month-caption" id="monthCaption">今月もたのしく記録しよう</div></div><span class="calendar">🗓️</span></div>
+      <div class="total" id="total">¥0</div>
+      <div class="progress"><span id="progress"></span></div>
+      <div class="budget-row"><span id="budgetText">予算 ¥40,000</span><span id="remainingText">残り ¥40,000</span></div>
+    </section>
+
+    <section class="pair-grid">
+      <div class="card person-card"><img class="peek" data-purin alt=""><div class="person-top"><div class="animal">🐶</div><div><div class="person-name" id="myLabel">ゆうすけくん</div><div class="person-caption">未清算の立替</div></div></div><span class="paw">🐾</span><div class="person-total" id="mine">¥0</div></div>
+      <div class="card person-card"><img class="peek" data-purin alt=""><div class="person-top"><div class="animal">🐱</div><div><div class="person-name" id="partnerLabel">ひまりちゃん</div><div class="person-caption">未清算の立替</div></div></div><span class="paw">🐾</span><div class="person-total" id="partner">¥0</div></div>
+    </section>
+
+    <section class="card has-peek">
+      <img class="peek left" data-purin alt="">
+      <div class="section-title"><h2>🍮 最近の記録</h2><button class="text-btn" id="showAll">すべて見る ›</button></div>
+      <div id="entries" class="entries"><div class="empty">まだ記録がないよ 🐾<br>最初の思い出を追加してみよう！</div></div>
+      <div class="notice">※ 返済を記録すると、対象の立替が「清算済み 🌸」になり未清算一覧から除外されます。</div>
+    </section>
+  </div>
+
+  <!-- カレンダービュー -->
+  <div id="calendarView" class="hidden">
+    <section class="card">
+      <img class="peek" data-purin alt="">
+      <div class="section-title"><h2>📅 カレンダー</h2><span class="month-caption">日付タップで詳細表示</span></div>
+      <div class="cal-weekdays">
+        <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+      </div>
+      <div id="calGrid" class="cal-grid"></div>
+    </section>
+
+    <section class="card" id="selectedDayCard">
+      <div class="section-title"><h2 id="selectedDayTitle">🐾 日付を選択してください</h2></div>
+      <div id="dayEntries" class="entries"><div class="empty">カレンダーの日付を選ぶと、その日の記録が見られます 🗓️</div></div>
+    </section>
+  </div>
+
+  <!-- 登録フォーム（共通） -->
+  <section class="card form-card has-peek" id="formSection">
+    <img class="peek" data-purin alt="">
+    <div class="section-title"><h2 id="formTitle">🐾 記録を追加</h2><span class="month-caption">金額は円で入力</span></div>
+    <form id="entryForm">
+      <div class="field"><label for="kind">どんな記録？</label><select id="kind" required>
+        <option value="you_paid">🐶 ゆうすけくんが立て替え・払った</option>
+        <option value="partner_paid">🐱 ひまりちゃんが立て替え・払った</option>
+        <option value="partner_repaid">🐱 ひまりちゃん ➔ ゆうすけくんへ返済</option>
+        <option value="you_repaid">🐶 ゆうすけくん ➔ ひまりちゃんへ返済</option>
+      </select></div>
+
+      <div class="field hidden" id="parentField">
+        <label for="parentId">どの立替を精算する？（必須）</label>
+        <select id="parentId"><option value="">選択してください</option></select>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="amount">金額（円）</label>
+          <input id="amount" type="number" min="1" step="1" inputmode="numeric" placeholder="例：2800" required>
+        </div>
+        <div class="field"><label for="entryDate">日付</label><input id="entryDate" type="date" required></div>
+      </div>
+
+      <div class="slider-container hidden" id="sliderBox">
+        <div class="slider-header">
+          <span>返済割合：<strong id="ratioLabel">50:50 (割り勘)</strong></span>
+          <span id="calcAmountLabel">¥0</span>
+        </div>
+        <input type="range" id="ratioSlider" class="slider-input" min="0" max="100" step="10" value="50">
+      </div>
+
+      <div class="field" style="margin-top:12px"><label for="note">メモ（任意）</label><input id="note" type="text" maxlength="180" placeholder="例：寿司代、カフェ、デート代"></div>
+      <button class="primary" id="saveBtn" type="submit">＋ ふたりの記録に追加</button>
+      <button class="secondary hidden" id="cancelEdit" type="button" style="width:100%;margin-top:8px">編集をキャンセル</button>
+    </form>
+    <div id="status" class="status" role="status"></div>
+  </section>
+  <div class="footer-purin"><img data-purin="big" alt=""></div>
+  <div class="footer">🍮 これからも、たくさんの思い出をつくろうね ♡ 🍮</div>
+</main>
+
+<nav class="bottom-nav" aria-label="メインメニュー">
+  <button class="nav-item active" id="homeNav"><span class="nav-icon">⌂</span><span>ホーム</span></button>
+  <button class="nav-item" id="calNav"><span class="nav-icon">📅</span><span>カレンダー</span></button>
+  <button class="nav-item" id="addNav"><span class="nav-icon add-nav">🍮</span><span>追加</span></button>
+  <button class="nav-item" id="historyNav"><span class="nav-icon">▤</span><span>履歴</span></button>
+  <button class="nav-item" id="settingsNav"><span class="nav-icon">⚙</span><span>設定</span></button>
+</nav>
+
+<!-- ポムポムプリンを毎回ランダムに配置（アプリの機能とは独立） -->
+<script>
+(() => {
+  // scene:true は背景つきの絵（大きい枠にだけ出す）
+  const PURINS = [
+    {src:"purin/p01.gif"},{src:"purin/p02.png"},{src:"purin/p03.gif"},{src:"purin/p04.gif"},
+    {src:"purin/p05.gif"},{src:"purin/p06.webp",scene:true},{src:"purin/p07.webp"},{src:"purin/p08.gif"},
+    {src:"purin/p09.gif"},{src:"purin/p10.gif"},{src:"purin/p11.png"},{src:"purin/p12.gif"},
+    {src:"purin/p13.png"},{src:"purin/p14.png"}
+  ];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function placePurins(){
+    const slots = [...document.querySelectorAll("img[data-purin]")];
+    const pool = shuffle(PURINS);
+    // 大きい枠を先に埋めて、背景つきの絵が小さい枠に入らないようにする
+    slots.sort((a,b) => (b.dataset.purin === "big") - (a.dataset.purin === "big"));
+    for (const img of slots) {
+      const big = img.dataset.purin === "big";
+      const i = pool.findIndex(p => big || !p.scene);
+      const pick = pool.splice(i < 0 ? 0 : i, 1)[0] || PURINS[0];
+      img.src = pick.src;
+      img.classList.toggle("scene", !!pick.scene);
+    }
+    const rest = pool.filter(p => !p.scene);
+    const forEmpty = rest[0] || PURINS[2];
+    document.documentElement.style.setProperty("--purin-empty", `url("${forEmpty.src}")`);
+  }
+  placePurins();
+  document.getElementById("heroPurin").addEventListener("click", placePurins);
+})();
+</script>
+
+<script src="./config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const configured = typeof SUPABASE_URL === "string" && typeof SUPABASE_ANON_KEY === "string"
+    && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_PROJECT")
+    && SUPABASE_ANON_KEY.length > 20 && !SUPABASE_ANON_KEY.includes("PASTE_");
+  let supabase = null, entries = [], editingId = null, showAll = false;
+  let currentParentAmount = 0;
+  let sharedBudget = 40000;
+  let selectedCalDate = null;
+
+  const now = new Date(); let month = new Date(now.getFullYear(), now.getMonth(), 1);
+  const kinds = {
+    you_paid:{label:"ゆうすけくんが払った",icon:"🐶"},
+    partner_paid:{label:"ひまりちゃんが払った",icon:"🐱"},
+    partner_repaid:{label:"ひまりちゃん ➔ ゆうすけくん 返済",icon:"🐱"},
+    you_repaid:{label:"ゆうすけくん ➔ ひまりちゃん 返済",icon:"🐶"}
+  };
+  const yen = n => "¥" + Math.round(Math.abs(Number(n)||0)).toLocaleString("ja-JP");
+  const localDate = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+  const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const monthKey = d => String(d||"").slice(0,7);
+  function status(msg,error=false){$("status").textContent=msg;$("status").classList.toggle("error",error);}
+  function setMonthLabel(){ $("monthLabel").textContent=`${month.getFullYear()}年${month.getMonth()+1}月`; $("monthCaption").textContent=`${month.getFullYear()}年${month.getMonth()+1}月のふたりの家計`; }
+
+  async function setBudget(){
+    const value = prompt("今月の予算を入力してね（円）", String(sharedBudget));
+    if(value === null) return;
+    const n = Number(value);
+    if(!Number.isFinite(n) || n < 0){ status("予算は0以上の数字で入力してね。", true); return; }
+    
+    sharedBudget = Math.round(n);
+    if(supabase){
+      try {
+        await supabase.from("app_settings").upsert({ key: "budget", value: String(sharedBudget) });
+        status("予算を変更・共有したよ 🌸");
+      } catch(e){ console.error(e); }
+    }
+    render();
+  }
+
+  function updateParentOptions() {
+    const kind = $("kind").value;
+    const parentSelect = $("parentId");
+    parentSelect.innerHTML = '<option value="">返済対象を選択してください</option>';
+
+    if (kind === "partner_repaid" || kind === "you_repaid") {
+      $("parentField").classList.remove("hidden");
+      const targetKind = kind === "partner_repaid" ? "you_paid" : "partner_paid";
+      const unsettledTargetEntries = entries.filter(e => e.kind === targetKind && !e.is_settled);
+
+      unsettledTargetEntries.forEach(e => {
+        const opt = document.createElement("option");
+        opt.value = e.id;
+        opt.textContent = `${e.entry_date} ${e.note || kinds[e.kind].label} (¥${Number(e.amount).toLocaleString()})`;
+        parentSelect.appendChild(opt);
+      });
+    } else {
+      $("parentField").classList.add("hidden");
+      $("sliderBox").classList.add("hidden");
+      parentSelect.value = "";
+    }
+  }
+
+  function updateSliderValue() {
+    const pct = Number($("ratioSlider").value);
+    const otherPct = 100 - pct;
+    $("ratioLabel").textContent = `${pct}:${otherPct}` + (pct === 50 ? " (割り勘)" : pct === 100 ? " (全額)" : "");
+    
+    if (currentParentAmount) {
+      const calcVal = Math.round(currentParentAmount * (pct / 100));
+      $("calcAmountLabel").textContent = yen(calcVal);
+      $("amount").value = calcVal;
+    }
+  }
+
+  // カレンダー描画関数
+  function renderCalendar() {
+    const year = month.getFullYear();
+    const m = month.getMonth();
+    const firstDay = new Date(year, m, 1).getDay();
+    const lastDate = new Date(year, m + 1, 0).getDate();
+
+    let html = "";
+    // 先月の空マス
+    for (let i = 0; i < firstDay; i++) {
+      html += '<div class="cal-day empty-day"></div>';
+    }
+
+    // 当月の日付マス
+    for (let day = 1; day <= lastDate; day++) {
+      const dateStr = `${year}-${String(m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      const dayEntries = entries.filter(e => e.entry_date === dateStr && (e.kind === "you_paid" || e.kind === "partner_paid"));
+      const dayTotal = dayEntries.reduce((s, e) => s + Number(e.amount || 0), 0);
+
+      const dayOfWeek = (firstDay + day - 1) % 7;
+      let dayClass = "";
+      if (dayOfWeek === 0) dayClass = "sun";
+      if (dayOfWeek === 6) dayClass = "sat";
+
+      const isActive = selectedCalDate === dateStr ? "active" : "";
+
+      html += `<div class="cal-day ${dayClass} ${isActive}" data-cal-date="${dateStr}">
+        <div class="cal-day-num">${day}</div>
+        ${dayTotal > 0 ? `<div class="cal-day-sum">${Number(dayTotal).toLocaleString()}</div>` : ''}
+      </div>`;
+    }
+
+    $("calGrid").innerHTML = html;
+
+    // 選択された日付の明細更新
+    if (selectedCalDate) {
+      renderDayEntries(selectedCalDate);
+    }
+  }
+
+  // 指定日の明細表示
+  function renderDayEntries(dateStr) {
+    const dayEntries = entries.filter(e => e.entry_date === dateStr);
+    $("selectedDayTitle").textContent = `🐾 ${dateStr.replaceAll("-", "/")} の記録`;
+
+    if (!dayEntries.length) {
+      $("dayEntries").innerHTML = '<div class="empty">この日の記録はありません 🐾</div>';
+      return;
+    }
+
+    $("dayEntries").innerHTML = dayEntries.map(e => {
+      const k = kinds[e.kind];
+      if (!k) return "";
+      let badge = "";
+      if (e.kind === "you_paid" || e.kind === "partner_paid") {
+        badge = e.is_settled ? '<span class="badge badge-settled">清算済み 🌸</span>' : '<span class="badge badge-unsettled">未清算</span>';
+      }
+      return `<div class="entry"><div class="entry-avatar">${k.icon}</div><div class="entry-main"><div class="entry-title">${esc(e.note||k.label)}${badge}</div><div class="entry-meta">${esc(k.label)}</div></div><div><div class="entry-amount">${yen(e.amount)}</div></div></div>`;
+    }).join("");
+  }
+
+  function render(){
+    setMonthLabel();
+    const monthEntries=entries.filter(e=>monthKey(e.entry_date)===monthKey(`${month.getFullYear()}-${String(month.getMonth()+1).padStart(2,"0")}`));
+    
+    const allSpends = monthEntries.filter(e => e.kind === "you_paid" || e.kind === "partner_paid");
+    const total = allSpends.reduce((s, e) => s + Number(e.amount || 0), 0);
+
+    const unsettledSpends = monthEntries.filter(e => !e.is_settled && (e.kind === "you_paid" || e.kind === "partner_paid"));
+    const mine = unsettledSpends.filter(e => e.kind === "you_paid").reduce((s, e) => s + Number(e.amount || 0), 0);
+    const partner = unsettledSpends.filter(e => e.kind === "partner_paid").reduce((s, e) => s + Number(e.amount || 0), 0);
+
+    const budget = sharedBudget, remaining = budget - total;
+    $("total").textContent = yen(total);
+    $("mine").textContent = yen(mine);
+    $("partner").textContent = yen(partner);
+    $("budgetText").textContent = `予算 ${yen(budget)}`;
+    $("remainingText").textContent = remaining >= 0 ? `残り ${yen(remaining)}` : `予算オーバー ${yen(-remaining)}`;
+    $("progress").style.width = (budget ? Math.min(100, total / budget * 100) : total ? 100 : 0) + "%";
+
+    const list = [...entries].sort((a,b)=>String(b.entry_date).localeCompare(String(a.entry_date))||String(b.created_at||"").localeCompare(String(a.created_at||"")));
+    const visible = showAll ? list : list.slice(0,4);
+
+    if(!visible.length){
+      $("entries").innerHTML = '<div class="empty">まだ記録がないよ 🐾<br>最初の思い出を追加してみよう！</div>';
+    } else {
+      $("entries").innerHTML = visible.map(e => {
+        const k = kinds[e.kind];
+        if(!k) return "";
+        const date = String(e.entry_date||"").replaceAll("-","/");
+        
+        let badge = "";
+        if (e.kind === "you_paid" || e.kind === "partner_paid") {
+          badge = e.is_settled ? '<span class="badge badge-settled">清算済み 🌸</span>' : '<span class="badge badge-unsettled">未清算</span>';
+        }
+
+        let parentNote = "";
+        if (e.parent_id) {
+          const parent = entries.find(p => p.id === e.parent_id);
+          if (parent) parentNote = ` ➔ 「${parent.note || kinds[parent.kind].label}」の返済`;
+        }
+
+        return `<div class="entry"><div class="entry-avatar">${k.icon}</div><div class="entry-main"><div class="entry-title">${esc(e.note||k.label)}${badge}${esc(parentNote)}</div><div class="entry-meta">${esc(date)} · ${esc(k.label)}</div></div><div><div class="entry-amount">${yen(e.amount)}</div><div class="entry-controls"><button class="tiny" data-edit="${esc(e.id)}">編集</button><button class="tiny" data-delete="${esc(e.id)}">削除</button></div></div></div>`;
+      }).join("");
+    }
+
+    $("showAll").textContent = showAll ? "閉じる ↑" : "すべて見る ›";
+
+    // カレンダーも同期更新
+    renderCalendar();
+  }
+
+  function resetForm(){
+    editingId=null;
+    currentParentAmount=0;
+    $("entryForm").reset();
+    $("entryDate").value=localDate();
+    $("formTitle").textContent="🐾 記録を追加";
+    $("saveBtn").textContent="＋ ふたりの記録に追加";
+    $("cancelEdit").classList.add("hidden");
+    $("sliderBox").classList.add("hidden");
+    $("ratioSlider").value = 50;
+    updateParentOptions();
+  }
+
+  async function load(){
+    if(!supabase){$("entries").innerHTML='<div class="empty">Supabaseの設定を確認してね 🐾</div>';status("config.js のURL・キーを設定すると、ふたりで同じ記録を見られます。",true);return;}
+    try{
+      const { data: settingsData } = await supabase.from("app_settings").select("*").eq("key", "budget").maybeSingle();
+      if(settingsData && settingsData.value) {
+        sharedBudget = Number(settingsData.value) || 40000;
+      }
+
+      const {data,error}=await supabase.from("ledger_entries").select("*").order("entry_date",{ascending:false}).order("created_at",{ascending:false});
+      if(error)throw error;
+      entries=data||[];
+      updateParentOptions();
+      render();
+      status("ふたりのお財布に接続中 ♡");
+    } catch(e){status("読み込みに失敗しました："+e.message,true);$("entries").innerHTML='<div class="empty">接続設定とSupabaseのSQLを確認してね。</div>';}
+  }
+
+  // ビュー切替
+  function switchNav(navId) {
+    document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+    if($(navId))$(navId).classList.add("active");
+
+    if (navId === "calNav") {
+      $("homeView").classList.add("hidden");
+      $("calendarView").classList.remove("hidden");
+    } else {
+      $("calendarView").classList.add("hidden");
+      $("homeView").classList.remove("hidden");
+    }
+  }
+
+  $("kind").addEventListener("change", updateParentOptions);
+  
+  $("parentId").addEventListener("change", ev => {
+    const pId = ev.target.value;
+    if (pId) {
+      const parent = entries.find(x => x.id === pId);
+      if (parent) {
+        currentParentAmount = parent.amount;
+        $("sliderBox").classList.remove("hidden");
+        $("ratioSlider").value = 50;
+        updateSliderValue();
+      }
+    } else {
+      $("sliderBox").classList.add("hidden");
+      currentParentAmount = 0;
+    }
+  });
+
+  $("ratioSlider").addEventListener("input", updateSliderValue);
+
+  // カレンダーの日付タップ時
+  $("calGrid").addEventListener("click", ev => {
+    const cell = ev.target.closest("[data-cal-date]");
+    if (!cell) return;
+    selectedCalDate = cell.dataset.calDate;
+    renderCalendar();
+    $("selectedDayCard").scrollIntoView({ behavior: "smooth" });
+  });
+
+  $("entryDate").value=localDate();
+  $("entryForm").addEventListener("submit",async ev=>{
+    ev.preventDefault();if(!supabase){status("先にconfig.jsとSupabaseの設定を確認してね。",true);return;}
+    const amount=Number($("amount").value);if(!Number.isSafeInteger(amount)||amount<1){status("金額は1円以上で入力してね。",true);return;}
+    
+    const kind = $("kind").value;
+    const parentId = $("parentId").value || null;
+
+    if ((kind === "partner_repaid" || kind === "you_repaid") && !parentId) {
+      status("どの立替に対する返済かを選択してね。", true);
+      return;
+    }
+
+    const payload={
+      kind,
+      amount,
+      entry_date:$("entryDate").value,
+      note:$("note").value.trim(),
+      parent_id: parentId
+    };
+
+    $("saveBtn").disabled=true;status("記録を保存中… 🐾");
+    try{
+      const result = editingId ? await supabase.from("ledger_entries").update(payload).eq("id",editingId) : await supabase.from("ledger_entries").insert(payload);
+      if(result.error) throw result.error;
+
+      if (parentId) {
+        const { error: parentErr } = await supabase.from("ledger_entries").update({ is_settled: true }).eq("id", parentId);
+        if (parentErr) throw parentErr;
+      }
+
+      resetForm();
+      await load();
+      status("保存できたよ！ 🐶♡🐱");
+    } catch(e){status("保存に失敗しました："+e.message,true);}finally{$("saveBtn").disabled=false;}
+  });
+
+  $("cancelEdit").addEventListener("click",resetForm);
+  $("entries").addEventListener("click",async ev=>{
+    const edit=ev.target.closest("[data-edit]"),del=ev.target.closest("[data-delete]");
+    if(edit){
+      const e=entries.find(x=>String(x.id)===edit.dataset.edit);
+      if(!e)return;
+      editingId=e.id;
+      $("kind").value=e.kind;
+      updateParentOptions();
+      $("parentId").value=e.parent_id||"";
+      $("amount").value=e.amount;
+      $("entryDate").value=e.entry_date;
+      $("note").value=e.note||"";
+      $("formTitle").textContent="🐾 記録を編集";
+      $("saveBtn").textContent="変更を保存";
+      $("cancelEdit").classList.remove("hidden");
+      $("formSection").scrollIntoView({behavior:"smooth"});
+    }
+    if(del){
+      const e=entries.find(x=>String(x.id)===del.dataset.delete);
+      if(!e||!confirm("この記録を削除する？ 🥺"))return;
+      try{
+        const {error}=await supabase.from("ledger_entries").delete().eq("id",e.id);
+        if(error)throw error;
+        await load();
+        status("記録を削除したよ。");
+      } catch(err){status("削除に失敗しました："+err.message,true);}
+    }
+  });
+
+  $("prevMonth").addEventListener("click",()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);render();});
+  $("nextMonth").addEventListener("click",()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);render();});
+  $("showAll").addEventListener("click",()=>{showAll=!showAll;render();});
+  
+  // ナビゲーションメニューのイベント
+  $("homeNav").addEventListener("click",()=>{ switchNav("homeNav"); window.scrollTo({top:0,behavior:"smooth"}); });
+  $("calNav").addEventListener("click",()=>{ switchNav("calNav"); window.scrollTo({top:0,behavior:"smooth"}); });
+  $("addNav").addEventListener("click",()=>{$("formSection").scrollIntoView({behavior:"smooth"});$("amount").focus({preventScroll:true});});
+  $("historyNav").addEventListener("click",()=>{ switchNav("homeNav"); $("entries").scrollIntoView({behavior:"smooth",block:"center"}); showAll=true; render(); });
+  $("settingsNav").addEventListener("click",setBudget);$("settingsJump").addEventListener("click",setBudget);
+
+  if(configured&&window.supabase){supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);load();}
+  else {render();status("config.js のSupabase URLとキーを設定してね。",true);}
+})();
+</script>
+</body>
+</html>
